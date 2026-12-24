@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가챠 시스템 시뮬레이터</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>가챠 시스템 <span>기획서 동작 확인용 시뮬레이터</span></h1>
+  <nav role="tablist" aria-label="화면">
+    <button role="tab" data-tab="play" aria-selected="true">모집</button>
+    <button role="tab" data-tab="sim" aria-selected="false">확률 검증</button>
+    <button role="tab" data-tab="table" aria-selected="false">테이블</button>
+  </nav>
+</header>
+
+<main>
+<section id="tab-play">
+  <div class="play">
+    <div class="stage" id="stage">
+      <div class="side" id="banners"></div>
+      <div class="topbar" id="wallet"></div>
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-info" id="heroInfo"></div>
+      <div class="left-foot">
+        <div id="remain"></div>
+        <button class="sk" id="btnOdds">확률 정보</button>
+        <button class="sk" id="btnHistory">모집 기록</button>
+      </div>
+      <div class="buy">
+        <p id="guaranteeText"></p>
+        <div class="products"></div>
+      </div>
+      <div class="show" id="show" hidden></div>
+    </div>
+    <aside class="panel" aria-label="내부 상태">
+      <h2>내부 상태 <small>유저에게는 보이지 않는 값</small></h2>
+      <div id="inspector"></div>
+      <div class="row">
+        <button id="btnCharge">보석 10,000 충전</button>
+        <button id="btnReset">처음부터</button>
+      </div>
+      <h3>천장 직전으로 이동</h3>
+      <div class="row">
+        <button data-pity="64">65번째</button><button data-pity="65">66번째</button><button data-pity="79">80번째</button>
+        <button id="btnMiss">픽업 놓침 상태</button>
+      </div>
+    </aside>
+  </div>
+  <div class="card">
+    <h2>판정 과정 <small>마지막 모집에서 한 번씩 어떻게 정해졌는지 (기획서 9p 판정 순서)</small></h2>
+    <div class="scroll" id="trace"><p class="muted">아직 모집하지 않았습니다.</p></div>
+  </div>
+</section>
+
+<section id="tab-sim" hidden>
+  <div class="card">
+    <h2>대량 모집으로 확률 확인</h2>
+    <p class="muted">모집 화면과 같은 규칙으로 여러 번 뽑아, 기획서의 규칙이 실제로 지켜지는지 이론값과 비교합니다.</p>
+    <div class="row">
+      <label>배너 <select id="simBanner"></select></label>
+      <label>횟수 <select id="simCount"><option value="10000">1만 회</option><option value="100000">10만 회</option><option value="1000000" selected>100만 회</option></select></label>
+      <button class="primary" id="btnSim">실행</button><span id="simStatus" class="muted" role="status"></span>
+    </div>
+  </div>
+  <div id="simOut"></div>
+</section>
+
+<section id="tab-table" hidden>
+  <div class="card" id="sheet"></div>
+  <div class="card" id="cfgResult"></div>
+</section>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="tip" hidden></div>
+<script src="engine.js"></script>
+<script src="tables.js"></script>
+<script src="sheet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
