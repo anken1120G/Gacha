@@ -223,9 +223,13 @@
   function buildSteps(results) {
     const top = Math.max(...results.map(r => r.row.grade));
     const steps = [{ kind: 'omen', grade: top, pickup: results.some(r => r.row.IsPickUp), results }];
-    if (top === 5) steps.push({ kind: 'common', results });
-    results.filter(r => r.row.grade === 5 && r.row.RewardType === 'Character' && r.isNew).forEach(res => steps.push({ kind: 'hero', res }));
-    results.forEach((res, i) => steps.push({ kind: 'card', res, i }));
+    // 뽑은 순서대로 보여준다. 공용 연출은 첫 5성 차례에 한 번만, 전용 연출은 처음 얻는 5성 캐릭터의 카드 직전에 넣는다
+    const fives = results.filter(r => r.row.grade === 5);
+    results.forEach((res, i) => {
+      if (res === fives[0]) steps.push({ kind: 'common', results: fives });
+      if (res.row.grade === 5 && res.row.RewardType === 'Character' && res.isNew) steps.push({ kind: 'hero', res });
+      steps.push({ kind: 'card', res, i });
+    });
     return steps;
   }
 
