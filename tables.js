@@ -94,7 +94,7 @@
     ['Mileage_NormalItemID', 900102, '일반 마일리지로 지급할 재화 ▸ ItemTable.ItemID'],
     ['Cutscene_Grade5_Omen', 30105, '5성 전조 연출. 3성 · 4성도 같은 형식으로 둔다 ▸ CutsceneTable.CutsceneID'],
     ['Cutscene_Grade5_Common', 30110, '5성 공용 연출. 모집 1회의 첫 5성 차례에 개별 연출 직전에 한 번 재생한다 ▸ CutsceneTable.CutsceneID'],
-    ['Skip_MinGrade', 5, '건너뛰기를 눌러도 처음 얻는 경우에는 연출을 보여줄 최소 등급']
+    ['Skip_MinGrade', 5, '건너뛰기를 눌러도 처음 얻는 경우에는 연출을 보여줄 최소 등급. 전조는 등급과 관계없이 넘긴다']
   ];
   const ID_KEYS = CONFIG_ROWS.map(r => r[0]).filter(k => /ItemID$|^Cutscene_/.test(k));
 

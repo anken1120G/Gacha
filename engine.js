@@ -218,11 +218,11 @@
   }
 
   // 건너뛰기를 누른 뒤에도 남길 연출인지. Skip_MinGrade 이상을 처음 얻었을 때만 남긴다.
-  // 전조·공용 연출은 여러 장이 함께 쓰므로, 그중 하나라도 해당하면 남긴다
-  const keepAfterSkip = (step, cfg) => (step.res ? [step.res] : step.results).some(r => r.isNew && r.row.grade >= cfg.Skip_MinGrade);
+  // 전조는 언제나 넘긴다. 공용 연출은 여러 장이 함께 쓰므로, 그중 하나라도 해당하면 남긴다
+  const keepAfterSkip = (step, cfg) => step.kind !== 'omen' && (step.res ? [step.res] : step.results).some(r => r.isNew && r.row.grade >= cfg.Skip_MinGrade);
   function buildSteps(results) {
     const top = Math.max(...results.map(r => r.row.grade));
-    const steps = [{ kind: 'omen', grade: top, pickup: results.some(r => r.row.IsPickUp), results }];
+    const steps = [{ kind: 'omen', grade: top, pickup: results.some(r => r.row.IsPickUp) }];
     // 뽑은 순서대로 보여준다. 공용 연출은 첫 5성 차례에 한 번만, 전용 연출은 처음 얻는 5성 캐릭터의 카드 직전에 넣는다
     const fives = results.filter(r => r.row.grade === 5);
     results.forEach((res, i) => {
