@@ -375,29 +375,33 @@
     return `<div class="fx f${grade}" style="--i:${i * 70}ms" aria-hidden="true"><i class="ring"></i>${grade === 5 ? '<i class="ring late"></i><i class="flow"></i>' : ''}<div class="gloss"><i></i></div>${motes}${sparks}</div>`;
   }
   function play(results) {
-    const show = $('#show'); let steps = G.buildSteps(results), skipped = false, timer = 0, shownAt = 0;
+    const show = $('#show'); let steps = G.buildSteps(results), skipped = false, bySkip = false, timer = 0, shownAt = 0;
     playing = true; show.hidden = false;
-    const next = () => {
-      clearTimeout(timer);
+    const next = (fromSkip = false) => {
+      clearTimeout(timer); bySkip = fromSkip;
       const s = steps.shift();
       if (!s) return finish();
       const [html, ms] = stepView(s);
-      show.innerHTML = `${html}<button class="sk skip" ${skipped ? 'disabled' : ''}>건너뛰기</button>`;
+      show.innerHTML = `${html}<button class="sk skip" ${skipped && s.kind !== 'card' ? 'disabled' : ''}>건너뛰기</button>`;
       show.dataset.step = s.kind; show.current = s; shownAt = performance.now();
       if (ms) timer = setTimeout(next, ms);
     };
     show.onclick = e => {
       if (!playing) return;
+      // 연달아 눌린 터치로 카드가 지나가지 않게 최소 노출 시간을 둔다. 5성은 더 길게 보여준다
+      const s = show.current, card = s.kind === 'card', five = card && s.res.row.grade === 5, seen = performance.now() - shownAt;
       if (!e.target.closest('.skip')) {
-        // 연달아 눌린 터치로 카드가 지나가지 않게 최소 노출 시간을 둔다. 5성은 더 길게 보여준다
-        const s = show.current, hold = s.kind === 'card' && s.res.row.grade === 5 ? 1000 : 250;
-        if (s.kind === 'card' && performance.now() - shownAt > hold) next();
+        if (card && seen > (five ? 1000 : 250)) next();
         return;
       }
-      if (skipped) return;
+      // 연출은 한 번만 받는다. 카드는 건너뛰기로 막 넘어온 직후의 연타만 거른다
+      if (card ? bySkip && seen < 250 : skipped) return;
       skipped = true;
       steps = steps.filter(s => G.keepAfterSkip(s, cfg));
-      if (G.keepAfterSkip(show.current, cfg)) show.querySelector('.skip').disabled = true; else next();
+      // 5성 카드에서 일찍 누르면 최소 노출 시간이 되는 때에 넘긴다
+      if (five && seen < 1000) { clearTimeout(timer); timer = setTimeout(next, 1000 - seen, true); }
+      else if (!card && G.keepAfterSkip(s, cfg)) show.querySelector('.skip').disabled = true;
+      else next(true);
     };
     const finish = () => {
       playing = null; show.dataset.step = 'result';
