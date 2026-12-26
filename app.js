@@ -43,7 +43,7 @@
     if (row.RewardType === 'Equipment') return `<svg viewBox="0 0 120 150" aria-hidden="true"><g ${s}>${WEAPON[weaponKind(row.name)]}</g></svg>`;
     return '<img class="portrait" src="art/portrait.png" draggable="false" alt="">';
   };
-  const normalRoster = '<img class="roster" src="art/roster.svg" draggable="false" alt="상시 5성 영웅 다섯 명">';
+  const normalRoster = '<picture><source media="(max-width:1000px),(pointer:coarse)" srcset="art/roster-mobile.svg"><img class="roster" src="art/roster.svg" draggable="false" alt="상시 5성 영웅 다섯 명"></picture>';
   const fullBody = '<img src="art/standing.png" draggable="false" alt="">';
   const currency = (icon, label, value) => `<img src="art/${icon}.png" alt="${label}" title="${label}"><b>${fmt(value)}</b>`;
   // 목업의 불꽃은 실제 불 속성일 때만 사용한다.
